@@ -1,0 +1,114 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="CarWashHUD.uss" />
+    <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
+
+        <!-- TOP BAR -->
+        <ui:VisualElement name="top-bar" class="top-bar" picking-mode="Position">
+            <ui:VisualElement class="brand-group" picking-mode="Ignore">
+                <ui:VisualElement class="brand-accent-bar" picking-mode="Ignore" />
+                <ui:VisualElement class="brand-text-col" picking-mode="Ignore">
+                    <ui:Label name="lbl-title" text="自动洗车机 PLC 三维数字孪生" class="brand-title" picking-mode="Ignore" />
+                    <ui:Label name="lbl-sub" text="S7-1200 G2 · Car Wash Control" class="brand-sub" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="step-badge" class="step-badge" picking-mode="Ignore">
+                    <ui:Label name="lbl-step-code" text="S0" class="step-code" picking-mode="Ignore" />
+                    <ui:Label name="lbl-step-title" text="待机就绪" class="step-title" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="telemetry-strip" picking-mode="Ignore">
+                <ui:VisualElement class="stroke-box" picking-mode="Ignore">
+                    <ui:VisualElement class="stroke-header" picking-mode="Ignore">
+                        <ui:Label text="龙门行程 (SQ1 → SQ2)" class="metric-label" picking-mode="Ignore" />
+                        <ui:Label name="lbl-stroke-pct" text="0%" class="metric-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stroke-track" picking-mode="Ignore">
+                        <ui:VisualElement name="stroke-fill" class="stroke-fill" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="metric-box" picking-mode="Ignore">
+                    <ui:Label text="周期计时" class="metric-label" picking-mode="Ignore" />
+                    <ui:Label name="lbl-cycle-time" text="00.0 s" class="metric-value" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="metric-box" picking-mode="Ignore">
+                    <ui:Label text="累计完工" class="metric-label" picking-mode="Ignore" />
+                    <ui:Label name="lbl-wash-count" text="0 台" class="metric-value" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="metric-box" picking-mode="Ignore">
+                    <ui:Label text="车体表面" class="metric-label" picking-mode="Ignore" />
+                    <ui:Label name="lbl-surface-state" text="待洗" class="metric-value-accent" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="cam-group" picking-mode="Position">
+                <ui:Button name="btn-cam-0" text="总览" class="pill-btn pill-btn-active" />
+                <ui:Button name="btn-cam-1" text="跟拍" class="pill-btn" />
+                <ui:Button name="btn-cam-2" text="特写" class="pill-btn" />
+                <ui:Button name="btn-cam-3" text="顶视" class="pill-btn" />
+                <ui:Button name="btn-cam-4" text="控柜" class="pill-btn" />
+                <ui:Button name="btn-speed" text="1× 速" class="pill-btn" />
+                <ui:Button name="btn-sound" text="有声 M" class="pill-btn" />
+                <ui:Button name="btn-hide-hud" text="隐藏 UI" class="pill-btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- FLOATING TOAST -->
+        <ui:VisualElement name="toast-box" class="toast-container" picking-mode="Ignore">
+            <ui:Label name="lbl-toast" text="系统就绪：龙门位于左原点 SQ1，按【启动洗车 (SB1)】开始全流程演示，拖动鼠标可自由旋转视角。" class="toast-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="mid-spacer" picking-mode="Ignore" />
+
+        <!-- BOTTOM CONTROL DOCK -->
+        <ui:VisualElement name="bottom-dock" class="bottom-dock" picking-mode="Position">
+
+            <!-- LEFT: LIVE PLC I/O & INTERLOCK LEDS -->
+            <ui:VisualElement class="io-panel" picking-mode="Ignore">
+                <ui:VisualElement class="panel-caption-row" picking-mode="Ignore">
+                    <ui:Label text="PLC 实时输出与安全互锁状态（FC70）" class="panel-caption" picking-mode="Ignore" />
+                    <ui:Label name="lbl-step-detail" text="龙门位于左原点 SQ1，原点许可已就绪" class="step-detail-label" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="led-grid" picking-mode="Ignore">
+                    <ui:VisualElement name="led-q01" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="Q0.1 右移" class="led-label" /></ui:VisualElement>
+                    <ui:VisualElement name="led-q02" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="Q0.2 左移" class="led-label" /></ui:VisualElement>
+                    <ui:VisualElement name="led-q03" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="Q0.3 滚刷" class="led-label" /></ui:VisualElement>
+                    <ui:VisualElement name="led-q04" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="Q0.4 风机" class="led-label" /></ui:VisualElement>
+                    <ui:VisualElement name="led-q05" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="Q0.5 水泵" class="led-label" /></ui:VisualElement>
+                    <ui:VisualElement name="led-q07" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="Q0.7 清洁剂" class="led-label" /></ui:VisualElement>
+                    <ui:VisualElement name="led-sq1" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="SQ1 左原点" class="led-label" /></ui:VisualElement>
+                    <ui:VisualElement name="led-sq2" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="SQ2 右极限" class="led-label" /></ui:VisualElement>
+                    <ui:VisualElement name="led-home" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="原点许可" class="led-label" /></ui:VisualElement>
+                    <ui:VisualElement name="led-safe" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="安全链 OK" class="led-label" /></ui:VisualElement>
+                    <ui:VisualElement name="led-alarm" class="led-chip"><ui:VisualElement class="led-dot" /><ui:Label text="HL3 报警" class="led-label" /></ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- RIGHT: OPERATOR CONTROLS -->
+            <ui:VisualElement class="ctrl-panel" picking-mode="Position">
+                <ui:VisualElement class="ctrl-row" picking-mode="Position">
+                    <ui:Button name="btn-start" text="▶ 启动洗车 (SB1)" class="action-btn btn-start" />
+                    <ui:Button name="btn-stop" text="■ 正常停止 (SB2)" class="action-btn btn-stop" />
+                    <ui:Button name="btn-estop" text="⏻ 急停 (SB0)" class="action-btn btn-estop" />
+                    <ui:Button name="btn-ack" text="✓ 故障确认" class="action-btn btn-ack" />
+                    <ui:Button name="btn-home" text="↩ 强制回零 (SB3)" class="action-btn btn-home" />
+                </ui:VisualElement>
+                <ui:VisualElement class="ctrl-row-last" picking-mode="Position">
+                    <ui:Button name="btn-mode" text="SA1: 自动" class="sub-btn sub-btn-active" />
+                    <ui:Button name="btn-jog-left" text="◀ 左移点动" class="sub-btn" />
+                    <ui:Button name="btn-jog-right" text="▶ 右移点动" class="sub-btn" />
+                    <ui:Button name="btn-jog-brush" text="⟳ 滚刷试转" class="sub-btn" />
+                    <ui:Button name="btn-car" text="B1: 车辆到位" class="sub-btn sub-btn-active" />
+                    <ui:Button name="btn-fault-ovl" text="过载测试" class="sub-btn sub-btn-danger" />
+                    <ui:Button name="btn-fault-jam" text="卡阻超时" class="sub-btn sub-btn-danger" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- SHOW-HUD BUTTON WHEN COLLAPSED -->
+        <ui:Button name="btn-show-hud" text="展开控制面板 (H)" class="hidden-toggle-pill" style="display: none;" />
+
+    </ui:VisualElement>
+</ui:UXML>
